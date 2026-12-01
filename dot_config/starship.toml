@@ -86,7 +86,7 @@ read_only = "  "
 style = "bg:#313244 fg:#9d7cd8"
 truncation_length = 2
 truncation_symbol = ".../"
-format = '[](bold fg:#3e3836)[󰉋 → $path]($style)[](bold fg:#3e3836)'
+format = '[](bold fg:#313244)[󰉋 → $path]($style)[](bold fg:#313244)'
 
 
 [directory.substitutions]
