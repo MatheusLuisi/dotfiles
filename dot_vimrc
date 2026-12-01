@@ -1,0 +1,105 @@
+" ~/.vimrc
+
+" --- General ---
+set nocompatible
+filetype plugin indent on
+syntax on
+set encoding=utf-8
+set hidden
+set autoread
+set history=1000
+set nobackup nowritebackup noswapfile
+set undofile
+set undodir=~/.vim/undo
+set mouse=a
+set clipboard=unnamedplus     " remove if :echo has('clipboard') returns 0
+set timeoutlen=500 ttimeoutlen=10
+
+" Run :! commands in interactive zsh so aliases work
+set shell=zsh
+set shellcmdflag=-ic
+
+" --- UI (no colorscheme, so terminal colors are kept) ---
+set number
+set cursorline
+set ruler
+set showcmd
+set laststatus=2
+set wildmenu
+set wildmode=longest:full,full
+set scrolloff=7
+set colorcolumn=80
+set signcolumn=no
+set nowrap
+set listchars=tab:»·,trail:·
+set list
+set noerrorbells visualbell t_vb=
+set lazyredraw
+
+" Keep terminal palette: only light touches on highlight groups
+highlight ColorColumn ctermbg=235 guibg=#262626
+highlight CursorLine cterm=NONE
+highlight SpecialKey ctermfg=240
+
+" --- Search ---
+set ignorecase smartcase
+set incsearch hlsearch
+nnoremap <silent> <Esc><Esc> :nohlsearch<CR>
+
+" --- Indent (default: 4 spaces) ---
+set expandtab
+set shiftwidth=4
+set tabstop=4
+set softtabstop=4
+set autoindent
+set smartindent
+set backspace=indent,eol,start
+
+" 42 norminette: real tabs in C
+augroup filetypes
+    autocmd!
+    autocmd FileType c,cpp,make setlocal noexpandtab shiftwidth=4 tabstop=4 softtabstop=4
+    autocmd FileType python setlocal expandtab shiftwidth=4 softtabstop=4 textwidth=79
+    autocmd BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g'\"" | endif
+augroup END
+
+" Strip trailing whitespace on save (Python/shell/text only, not C)
+autocmd BufWritePre *.py,*.sh,*.md,*.txt :%s/\s\+$//e
+
+" --- Mappings ---
+let mapleader = ","
+nnoremap <leader>w :w<CR>
+nnoremap <leader>q :q<CR>
+
+" Move between splits
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+" Buffers
+nnoremap <leader>l :bnext<CR>
+nnoremap <leader>h :bprevious<CR>
+
+" Move lines up/down
+nnoremap <A-j> :m .+1<CR>==
+nnoremap <A-k> :m .-2<CR>==
+vnoremap <A-j> :m '>+1<CR>gv=gv
+vnoremap <A-k> :m '<-2<CR>gv=gv
+
+" Keep selection when indenting
+vnoremap < <gv
+vnoremap > >gv
+
+" j/k move by visual line when wrapped
+nnoremap j gj
+nnoremap k gk
+
+" Built-in file explorer
+nnoremap <leader>e :Explore<CR>
+let g:netrw_banner = 0
+let g:netrw_liststyle = 3
+
+" Compile/run shortcuts
+autocmd FileType python nnoremap <buffer> <F5> :w<CR>:!python3 %<CR>
+autocmd FileType c nnoremap <buffer> <F5> :w<CR>:!cc -Wall -Werror -Wextra % -o /tmp/a.out && /tmp/a.out<CR>
