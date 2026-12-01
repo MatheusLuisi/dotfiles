@@ -1,0 +1,91 @@
+
+
+{
+    "workbench.activityBar.location": "top",
+    "workbench.sideBar.location": "right",
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "workbench.tree.enableStickyScroll": false,
+    "workbench.tree.renderIndentGuides": "none",
+    "workbench.tree.indent": 10,
+    "workbench.iconTheme": "vscode-jetbrains-icon-theme-2023-dark",
+    "material-icon-theme.hidesExplorerArrows": true,
+    "chat.disableAIFeatures": true,
+    "editor.minimap.enabled": false,
+    "editor.fontFamily": "'JetBrainsMono Nerd Font Mono', monospace",
+    "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font Mono'",
+    "files.autoSaveWhenNoErrors": true,
+    "explorer.confirmDragAndDrop": false,
+    "explorer.confirmDelete": false,
+    "explorer.compactFolders": false,
+    "explorer.decorations.badges": false,
+    "window.menuBarVisibility": "compact",
+    "window.commandCenter": false,
+    "breadcrumbs.enabled": false,
+
+    "workbench.colorCustomizations": {
+    "editorWhitespace.foreground": "#FFFFFF66"
+    },
+
+    "[as]":{
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2
+    },
+
+    "[c]": {
+        "editor.insertSpaces": false,
+        "editor.tabSize": 4,
+        "editor.detectIndentation": false,
+        "editor.rulers": [80]
+    },
+
+    "[python]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4,
+        "editor.detectIndentation": false,
+        "editor.rulers": [79]
+    },
+
+    "editor.stickyScroll.enabled": false,
+    "editor.guides.indentation": false,
+    "editor.guides.bracketPairs": true,
+    "editor.bracketPairColorization.enabled": true,
+    "editor.wordWrap": "off",
+
+    "editor.cursorSmoothCaretAnimation": "explicit",
+    "editor.cursorBlinking": "blink",
+    "editor.cursorSurroundingLines": 4,
+    "editor.cursorSurroundingLinesStyle": "all",
+
+    "editor.fontLigatures": true,
+    "editor.renderWhitespace": "selection",
+
+
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+
+    "python.analysis.inlayHints": {
+    "variableTypes": false,
+    "parameterNames": false,
+    "functionReturnTypes": false
+},
+
+    "[plaintext]": {
+        "files.insertFinalNewline": false
+},
+
+    "workbench.colorTheme": "Aura Dracula Spirit (Synthwave)",
+    "glassit.alpha": 230,
+    "python.createEnvironment.trigger": "off",
+
+    "flake8.ignorePatterns": [
+         "**/exam/**"
+    ],
+    "mypy.args": [
+        "--exclude",
+        "exam/"
+    ],
+    "brainrot-stimulation.videoCategory": "minecraft",
+    "git.openRepositoryInParentFolders": "never",
+
+}
