@@ -29,6 +29,7 @@ alias ..='cd ..'
 alias ...='cd ../..'
 
 # ZSH SHORTCUTS
+alias dotconfig="cd ~/.config"
 alias reload="source ~/.zshrc"
 alias zshconfig="vim ~/.zshrc"
 alias zshenv="vim ~/.zshenv"
@@ -168,3 +169,4 @@ ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#9d7cd8,bold'
 
 # STARSHIP PROMPT
 eval "$(starship init zsh)"
+[ -d /home/mpinto-l/sgoinfre/bin ] && export PATH="/home/mpinto-l/sgoinfre/bin:$PATH"
