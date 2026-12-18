@@ -175,3 +175,4 @@ ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#9d7cd8,bold'
 # STARSHIP PROMPT
 eval "$(starship init zsh)"
 [ -d /home/mpinto-l/sgoinfre/bin ] && export PATH="/home/mpinto-l/sgoinfre/bin:$PATH"
+export ZEPHYR_SDK_INSTALL_DIR="$HOME/zephyr-sdk-0.17.0"
