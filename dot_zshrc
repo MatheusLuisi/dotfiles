@@ -100,6 +100,11 @@ ccw() {
     cc -Wall -Werror -Wextra "$@" -o "${1%.c}"
 }
 
+#compile multi thread programs
+cct() {
+    cc -Wall -Werror -Wextra -pthread "$@" -o "${1%.c}"
+}
+
 # Compile and run a .c file
 ccwr() {
     local name="${1%.c}"
