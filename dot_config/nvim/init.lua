@@ -914,11 +914,24 @@ do
   })
 end
 
-local groups = { "Normal", "NormalNC", "NormalFloat", "SignColumn", "EndOfBuffer" }
+local groups = { "Normal", "NormalNC", "SignColumn", "EndOfBuffer" }
+
 local function transparent()
   for _, g in ipairs(groups) do
     vim.api.nvim_set_hl(0, g, { bg = "none" })
   end
+
+  local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
+  local separator = vim.api.nvim_get_hl(0, { name = "WinSeparator", link = false })
+
+  vim.api.nvim_set_hl(0, "NormalFloat", {
+    bg = normal.bg,
+  })
+
+  vim.api.nvim_set_hl(0, "FloatBorder", {
+    fg = separator.fg,
+    bg = normal.bg,
+  })
 end
 
 transparent()
