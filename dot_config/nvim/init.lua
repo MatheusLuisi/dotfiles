@@ -921,21 +921,22 @@ local function transparent()
     vim.api.nvim_set_hl(0, g, { bg = "none" })
   end
 
-  local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
+  local pmenu = vim.api.nvim_get_hl(0, { name = "Pmenu", link = false })
   local separator = vim.api.nvim_get_hl(0, { name = "WinSeparator", link = false })
 
   vim.api.nvim_set_hl(0, "NormalFloat", {
-    bg = normal.bg,
+    bg = pmenu.bg,
   })
 
   vim.api.nvim_set_hl(0, "FloatBorder", {
     fg = separator.fg,
-    bg = normal.bg,
+    bg = pmenu.bg,
   })
 end
 
 transparent()
 vim.api.nvim_create_autocmd("ColorScheme", { callback = transparent })
+
 -- ============================================================
 -- SECTION 10: OPTIONAL EXAMPLES / NEXT STEPS
 -- kickstart.plugins.* examples
